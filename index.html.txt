@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>لعبة جدول الضرب</title>
+    <style>
+        body {
+            background: #1e1e2f;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+        .box {
+            margin-top: 100px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>🔥 تحدي جدول الضرب 🔥</h1>
+    <h2 id="question"></h2>
+    <input type="number" id="answer" placeholder="جاوب هنا">
+    <br><br>
+    <button onclick="checkAnswer()">تأكيد</button>
+    <h3 id="result"></h3>
+    <h3 id="score">النقاط: 0</h3>
+</div>
+
+<script>
+let num1, num2;
+let score = 0;
+
+function newQuestion() {
+    num1 = Math.floor(Math.random() * 12) + 1;
+    num2 = Math.floor(Math.random() * 12) + 1;
+    document.getElementById("question").innerText = num1 + " × " + num2 + " = ?";
+    document.getElementById("answer").value = "";
+}
+
+function checkAnswer() {
+    let userAnswer = parseInt(document.getElementById("answer").value);
+    let correct = num1 * num2;
+
+    if (userAnswer === correct) {
+        score++;
+        document.getElementById("result").innerText = "✅ صحيح!";
+    } else {
+        document.getElementById("result").innerText = "❌ الجواب الصحيح هو " + correct;
+    }
+
+    document.getElementById("score").innerText = "النقاط: " + score;
+    setTimeout(newQuestion, 1500);
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
